@@ -50,6 +50,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/**", "/api/scan/**", "/api/files/**").permitAll()
+                .requestMatchers("/", "/index.html", "/favicon.ico", "/*.html", "/*.js", "/*.css", "/static/**", "/css/**", "/js/**", "/assets/**", "/public/**", "/images/**", "/*.png", "/*.jpg", "/*.jpeg", "/*.svg", "/*.ico").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .addFilterBefore(new JwtAuthFilter(jwtService, userRepository), UsernamePasswordAuthenticationFilter.class);
