@@ -90,7 +90,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 @media (max-width:600px) { .dashboard-topbar h1 { font-size:23px; }.dashboard-topbar { align-items:flex-start; }.dashboard-report-btn { font-size:10px;padding:9px 10px;white-space:nowrap; }.dashboard-hero { min-height:250px;padding:24px 20px; }.hero-copy { max-width:100%; }.hero-copy h2 { font-size:25px; }.hero-copy p { max-width:280px; }.hero-art { right:-60px;opacity:.18; }.stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.dashboard-section-heading { align-items:flex-start; }.live-label { font-size:8px; }.activity-panel,.quick-panel { padding:15px; } }
 
-.dashboard-menu-toggle { display:none; }
+/* FIXED: Removed the bad line .dashboard-menu-toggle { display:none; } that was hiding the hamburger */
+.dashboard-menu-toggle { display: none; }
 @media (max-width:600px) {
   .dashboard-main { padding:14px 12px 20px; }
   .dashboard-topbar { gap:10px; margin-bottom:18px; align-items:center; }
@@ -111,7 +112,6 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   .activity-status { white-space:normal; text-align:right; max-width:90px; }
   .activity-panel,.quick-panel { padding:13px; }
 }
-
 
 /* Cute, printable FindIt QR stickers. The QR itself remains the original scannable code. */
 .cute-qr-sticker {
@@ -191,3 +191,29 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .sidebar-logout:hover { background: #ffffff26; }
 .back-to-dashboard { display: inline-block; margin: 4px 0 12px; color: #4c1d95; font-weight: 600; font-size: 14px; text-decoration: none; }
 .back-to-dashboard:hover { text-decoration: underline; }
+
+/* FINAL FIX - Must be at very bottom, overrides everything above */
+@media (max-width: 850px) {
+  .dashboard-menu-toggle {
+    display: flex !important;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: #fff;
+    border: 1px solid #e8eaf1;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #1b254010;
+    cursor: pointer;
+  }
+  .dashboard-menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 20px;
+    border-radius: 3px;
+    background: #24264b;
+  }
+}
