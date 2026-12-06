@@ -36,6 +36,10 @@ public class FoundController {
     @GetMapping("/mine")
     public List<FoundItemView> mine(@AuthenticationPrincipal User user) { return found.mine(user); }
 
+    // ✅ NEW - For everyone to see
+    @GetMapping
+    public List<FoundItemView> all() { return found.all(); }
+
     /** Location is revealed only after the quiz is passed. */
     @GetMapping("/{id}/location")
     public LocationView location(@AuthenticationPrincipal User user, @PathVariable Long id) {
