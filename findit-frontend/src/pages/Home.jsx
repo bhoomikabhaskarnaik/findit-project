@@ -25,8 +25,8 @@ export default function Home() {
     let active = true;
     Promise.all([
       api.get("/api/items").catch(() => []),
-      api.get("/api/lost/mine").catch(() => []),
-      api.get("/api/found/mine").catch(() => []),
+      api.get("/api/lost").catch(() => []),
+      api.get("/api/found").catch(() => []),
       api.get("/api/notifications").catch(() => []),
     ]).then(([items, lost, found, notifications]) => {
       if (active) {
