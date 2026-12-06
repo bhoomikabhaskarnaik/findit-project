@@ -89,6 +89,12 @@ public class FoundService {
         return repo.findByFinderOrderByCreatedAtDesc(finder).stream().map(f -> toView(f, true)).toList();
     }
 
+    // ✅ NEW - For everyone to see, hide location (false)
+    @Transactional(readOnly = true)
+    public List<FoundItemView> all() {
+        return repo.findAll().stream().map(f -> toView(f, false)).toList();
+    }
+
     /** Only after the quiz is fully passed. */
     @Transactional(readOnly = true)
     public LocationView location(User owner, Long foundId) {
