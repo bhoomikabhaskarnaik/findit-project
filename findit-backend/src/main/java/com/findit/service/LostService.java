@@ -42,6 +42,12 @@ public class LostService {
         return repo.findByOwnerOrderByCreatedAtDesc(owner).stream().map(this::toResponse).toList();
     }
 
+    // ✅ NEW - For everyone to see
+    @Transactional(readOnly = true)
+    public List<LostReportResponse> all() {
+        return repo.findAll().stream().map(this::toResponse).toList();
+    }
+
     /** Recomputed each time, so new found items can show up later. */
     @Transactional(readOnly = true)
     public LostReportResponse candidates(User owner, Long id) {
